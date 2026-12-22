@@ -188,15 +188,119 @@ Monthly delivered orders rose from ~750 in Jan 2017 to a peak of **7,289 in Nov 
 
 ## Recommendations
 
-| # | Recommendation | Based on |
-|---|----------------|----------|
-| 1 | **Fix delivery in the slowest states.** Prioritise logistics capacity in AL, MA, PA, SE and CE, and send proactive delay notifications when an order is at risk of being late. | Q2, Q7 |
-| 2 | **Review regional freight pricing.** Test free-shipping thresholds or order bundling in high-freight states (MA, RO, AM) and track the effect on conversion. | Q8 |
-| 3 | **Reduce voucher cancellations.** Audit the voucher checkout and confirmation flow, and make voucher conditions clear before the order is placed. | Q3 |
-| 4 | **Build a second-purchase program.** Send post-purchase emails with a second-order incentive, targeting customers who left a positive review. | Q4, Q9 |
-| 5 | **Lower dependence on top sellers.** Support "Next 40%" sellers to grow, and monitor delivery quality of top sellers to reduce concentration risk. | Q6 |
+### Summary
 
-> These are observational findings, not causal proof. For example, late delivery is strongly associated with low reviews, but may not be the only cause. Recommendations should be validated with experiments or newer data.
+| Priority | Recommendation | Based on | Main KPI to track |
+|:-:|----------------|:-:|----------------|
+| 🔴 High | 1. Fix late deliveries, starting with the slowest states | Q2, Q7 | Late delivery rate, low-review share |
+| 🔴 High | 2. Build a second-purchase program | Q4, Q9 | Repeat purchase rate, month-1 retention |
+| 🟠 Medium | 3. Rethink freight pricing in high-cost regions | Q8 | Freight %, orders per state |
+| 🟠 Medium | 4. Reduce voucher cancellations | Q3 | Cancel rate by payment type |
+| 🟡 Low | 5. Reduce dependence on a few top sellers | Q6 | Revenue share of top 10% sellers |
+
+---
+
+### 1. Fix late deliveries, starting with the slowest states 🔴
+
+**What the data shows**
+- Late orders receive a **1–2 star review 54.07%** of the time, vs **9.22%** for on-time orders. Their average score drops from **4.29 to 2.57**.
+- The problem is concentrated geographically. **AL** (23.93% late, 24.5 days), **MA** (19.67%), **PI** (15.97%), **CE** (15.32%) and **SE** (15.22%) have the worst late rates, while **SP** delivers in 8.8 days with only 5.89% late.
+
+**Why it matters**
+Reviews are public and shape the purchase decisions of future customers. Every late order is roughly a coin flip on getting a bad review, which hurts both the seller's ranking and the marketplace's reputation.
+
+**Actions**
+1. **Set realistic delivery estimates by region.** Base the estimated date on each state's actual delivery time, so customers in the north and northeast are not promised SP-level speed.
+2. **Send proactive delay alerts.** When an order is unlikely to arrive on time, notify the customer early with a new date. Tell, don't surprise.
+3. **Add regional logistics capacity.** Evaluate partner carriers or small fulfilment hubs that serve the northeast (AL, MA, PI, CE, SE) instead of shipping everything from the southeast.
+4. **Hold sellers accountable for handover time.** Track how long each seller takes to hand orders to the carrier, and flag sellers who are often slow.
+
+**How to measure success**
+Late delivery rate by state, low-review share, and average review score, tracked monthly on the *Delivery & Reviews* page. Since delivered orders are about 96.5K, every 1-point drop in the late rate means roughly 960 fewer late orders over the same period.
+
+---
+
+### 2. Build a second-purchase program 🔴
+
+**What the data shows**
+- Only **2,924 of 95,560 customers (3.06%)** ordered more than once; **96.94%** bought a single time.
+- In most cohorts, only **0.3–0.6%** of customers come back in the month after their first purchase, and retention stays below 1% in every later month.
+
+**Why it matters**
+Olist is acquiring customers but almost never keeping them. All growth currently depends on finding new buyers, which is usually more expensive than selling again to existing ones. Even a small increase in repeat buying would add revenue without new acquisition cost.
+
+**Actions**
+1. **Post-delivery follow-up.** A few days after a positive review (4–5 stars), send an email or app message with a time-limited discount on the next order.
+2. **Cross-sell by category.** Recommend related products based on the first purchase, for example accessories after electronics, or refills after health & beauty items.
+3. **Re-engage before customers go cold.** Target customers 30–60 days after their first order, when retention is already falling.
+4. **Exclude unhappy customers from promotions.** Customers who received a late order or left a low review need service recovery (an apology, a voucher) rather than a sales message.
+
+**How to measure success**
+Repeat purchase rate and month-1 retention in the cohort heatmap (*Cancellations & Customers* page). A realistic first target is to move month-1 retention from under 0.6% toward 1–2% for new cohorts.
+
+---
+
+### 3. Rethink freight pricing in high-cost regions 🟠
+
+**What the data shows**
+- Freight adds **26.3%** to item value in **MA**, and 24–25% in **RO, AM, SE and PI**.
+- In **SP**, it adds only **13.9%**.
+
+**Why it matters**
+Customers in these states pay nearly twice as much in shipping for the same product. High shipping cost is a common reason for abandoning checkout, so these regions are likely under-served compared with their potential.
+
+**Actions**
+1. **Test a free-shipping threshold** (for example, free shipping above a minimum basket) in one or two high-freight states, and compare order volume and basket size against similar states without it.
+2. **Encourage bundling.** Show "add one more item and save on shipping" prompts so freight is spread over more items.
+3. **Negotiate regional carrier rates** using the order volume of the whole marketplace rather than per seller.
+4. **Prioritise sellers located closer** to the customer in search results when they offer the same product.
+
+**How to measure success**
+Freight % by state, orders per state and average basket size, before and after the test.
+
+---
+
+### 4. Reduce voucher cancellations 🟠
+
+**What the data shows**
+- Orders paid with a **voucher are canceled 2.43%** of the time, about **4×** the rate of credit card (0.58%), boleto (0.48%) and debit card (0.46%).
+- The highest-cancellation categories are **fixed_telephony (1.38%)**, **books_general_interest (1.37%)** and **home_appliances_2 (1.28%)**, and **RO** is the state with the highest rate (1.19%).
+
+**Why it matters**
+Each canceled order wastes the seller's preparation time and the customer's trust, and creates refund and support costs. Overall cancellations are low (0.63%), so this is a targeted problem, not a platform-wide one.
+
+**Actions**
+1. **Audit the voucher flow.** Check whether vouchers fail at payment, expire before confirmation, or carry conditions that customers only discover after ordering.
+2. **Show voucher terms clearly at checkout**, including minimum spend, eligible categories and expiry date.
+3. **Investigate the high-cancellation categories.** Look for stock-outs, misleading listings or long delivery estimates that make buyers change their mind.
+4. **Capture a cancellation reason** at the moment of cancellation, so future analysis can explain *why* and not only *where*.
+
+**How to measure success**
+Cancel rate by payment type and by category, monthly. Target: bring voucher cancellations closer to the card-payment level.
+
+---
+
+### 5. Reduce dependence on a few top sellers 🟡
+
+**What the data shows**
+- The **top 10% of sellers (297)** generate **67.11%** of item revenue.
+- The **bottom 50% (1,485 sellers)** generate only **3.31%**.
+- The top 10 sellers alone account for R$ 1.75M of item revenue.
+
+**Why it matters**
+This concentration is common in marketplaces, but it creates risk. If a few large sellers leave, change platforms or suffer quality problems, a large part of revenue is affected at once.
+
+**Actions**
+1. **Grow the "Next 40%".** These 1,188 sellers already generate 29.58% of revenue. Offer them onboarding support, better listing tools and promotional slots to help them scale.
+2. **Monitor top-seller health.** Track delivery speed, review score and cancellation rate for the top 10%, and act early on any decline.
+3. **Review the long tail.** Understand why the bottom 50% sell so little: poor listings, uncompetitive prices or inactive accounts. Help the promising ones and deprioritise inactive ones.
+
+**How to measure success**
+Revenue share of the top 10% and of the next 40% of sellers (*Sellers* page), plus the number of sellers moving up a tier each quarter.
+
+---
+
+> **Note:** These are observational findings, not causal proof. For example, late delivery is strongly associated with low reviews, but may not be the only cause. Recommendations should be validated with experiments or newer data.
 
 ---
 
